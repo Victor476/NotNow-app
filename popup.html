@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotNow - Bloqueador por Horário</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <span class="brand-name">NotNow</span>
+    </div>
+    <div class="master-toggle">
+      <span id="masterStatusLabel">Ativado</span>
+      <label class="switch">
+        <input type="checkbox" id="masterToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <!-- Form for Adding Rules -->
+  <main>
+    <section class="form-card">
+      <div class="form-group">
+        <label class="label" for="domain">Domínio do Site</label>
+        <input type="text" id="domain" class="input-text" placeholder="ex: youtube.com ou reddit.com" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label class="label">Horário de Bloqueio</label>
+        <div class="time-row">
+          <div>
+            <input type="time" id="start" class="input-time" value="08:00">
+          </div>
+          <div>
+            <input type="time" id="end" class="input-time" value="18:00">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label class="label" style="margin-bottom: 0;">Dias Ativos</label>
+          <div class="presets">
+            <button type="button" class="btn-preset" id="presetWeekdays">Úteis</button>
+            <button type="button" class="btn-preset" id="presetWeekend">Fim de sem.</button>
+            <button type="button" class="btn-preset" id="presetAll">Todos</button>
+          </div>
+        </div>
+        <div class="days-grid">
+          <div>
+            <input type="checkbox" id="day-0" class="day-checkbox" value="0">
+            <label for="day-0" class="day-label">Dom</label>
+          </div>
+          <div>
+            <input type="checkbox" id="day-1" class="day-checkbox" value="1" checked>
+            <label for="day-1" class="day-label">Seg</label>
+          </div>
+          <div>
+            <input type="checkbox" id="day-2" class="day-checkbox" value="2" checked>
+            <label for="day-2" class="day-label">Ter</label>
+          </div>
+          <div>
+            <input type="checkbox" id="day-3" class="day-checkbox" value="3" checked>
+            <label for="day-3" class="day-label">Qua</label>
+          </div>
+          <div>
+            <input type="checkbox" id="day-4" class="day-checkbox" value="4" checked>
+            <label for="day-4" class="day-label">Qui</label>
+          </div>
+          <div>
+            <input type="checkbox" id="day-5" class="day-checkbox" value="5" checked>
+            <label for="day-5" class="day-label">Sex</label>
+          </div>
+          <div>
+            <input type="checkbox" id="day-6" class="day-checkbox" value="6">
+            <label for="day-6" class="day-label">Sáb</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="addRule" class="btn-primary">
+          <span id="btnRuleText">+ Adicionar Regra de Bloqueio</span>
+        </button>
+        <button id="cancelEdit" class="btn-cancel" style="display: none;">
+          <span>Cancelar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Rules List -->
+    <section>
+      <div class="rules-header">
+        <span class="section-title">Regras Configuradas</span>
+        <span id="rulesCount" class="rules-count">0</span>
+      </div>
+      
+      <ul id="ruleList" class="rule-list"></ul>
+      <div id="emptyState" class="empty-state" style="display: none;">
+        Nenhum site bloqueado no momento. Adicione uma regra acima!
+      </div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

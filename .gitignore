@@ -1,0 +1,12 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Node / Dependencies
+node_modules/
+npm-debug.log*
+
+# IDE / Editor files
+.vscode/
+.idea/

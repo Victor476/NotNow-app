@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "NotNow - Bloqueador por Horário",
+  "version": "1.0.0",
+  "description": "Bloqueia e fecha automaticamente sites específicos em horários e dias da semana configurados.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NotNow - Configurar Bloqueios"
+  }
+}

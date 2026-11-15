@@ -1,10 +1,24 @@
 // Background Service Worker para a extensão NotNow
 
-// Inicialização de alarmes e estado
+// Inicialização de alarmes e estado na instalação/atualização
 chrome.runtime.onInstalled.addListener(() => {
-  chrome.alarms.create('checkActiveTabs', { periodInMinutes: 1 });
+  ensureAlarm();
   checkAllTabs();
 });
+
+// Garante que o alarme e a verificação rodem ao iniciar o navegador
+chrome.runtime.onStartup.addListener(() => {
+  ensureAlarm();
+  checkAllTabs();
+});
+
+function ensureAlarm() {
+  chrome.alarms.get('checkActiveTabs', (alarm) => {
+    if (!alarm) {
+      chrome.alarms.create('checkActiveTabs', { periodInMinutes: 1 });
+    }
+  });
+}
 
 // Listener de alarme para verificação periódica (a cada 1 minuto)
 chrome.alarms.onAlarm.addListener((alarm) => {

@@ -1,21 +1,32 @@
 {
   "manifest_version": 3,
-  "name": "NotNow - Bloqueador por Horário",
+  "name": "NotNow - Bloqueador de Sites por Horário",
+  "short_name": "NotNow",
   "version": "1.0.0",
-  "description": "Bloqueia e fecha automaticamente sites específicos em horários e dias da semana configurados.",
+  "description": "Bloqueia e fecha automaticamente sites específicos em horários e dias da semana configurados para manter seu foco.",
+  "minimum_chrome_version": "88",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "tabs",
     "storage",
     "alarms"
-  ],
-  "host_permissions": [
-    "<all_urls>"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "NotNow - Configurar Bloqueios"
+    "default_title": "NotNow - Configurar Bloqueios",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   }
 }

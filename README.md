@@ -55,11 +55,14 @@ Ideal para manter o foco durante o expediente, estudos ou para gerenciar seu tem
 
 ```text
 NotNow-app/
+├── icons/            # Ícones oficiais da extensão (16x16, 32x32, 48x48 e 128x128)
 ├── manifest.json     # Configurações do Manifest V3 (Chrome/Edge) e permissões
 ├── background.js     # Service Worker para escuta de abas, alarms e fechamento automático
 ├── popup.html        # Interface gráfica do formulário e lista de regras
 ├── popup.js          # Lógica do popup, edição de regras e sincronização no chrome.storage
 ├── styles.css        # Estilos CSS com tema Dark Mode glassmorphic
+├── build.ps1         # Script gerador de ícones e do pacote .zip para as lojas
+├── PRIVACY_POLICY.md # Política de privacidade e justificativa de permissões
 └── README.md         # Documentação do projeto
 ```
 
